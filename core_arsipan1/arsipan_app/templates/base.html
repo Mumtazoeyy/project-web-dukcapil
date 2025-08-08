@@ -1,0 +1,121 @@
+{% load static %}
+{% load humanize %}
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Sistem Pengarsipan Dokumen{% endblock %}</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* Custom scrollbar untuk sidebar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #1e3a8a; /* Warna latar belakang sidebar */
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #60a5fa; /* Warna scrollbar thumb */
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 font-sans flex min-h-screen">
+
+    <aside id="sidebar" class="bg-blue-900 text-white w-64 p-4 fixed h-full overflow-y-auto transition-transform duration-300 transform -translate-x-full md:translate-x-0 z-50">
+        <div class="flex items-center mb-6 border-b border-blue-800 pb-4">
+            <img src="{% static 'images/logo dukcapil.png' %}" alt="Logo DUKCAPIL" class="h-10 w-10 mr-3">
+            <div>
+                <span class="font-bold text-xl">Sistem Arsip</span>
+                <p class="text-xs text-gray-400">DUKCAPIL</p>
+            </div>
+        </div>
+        
+        <nav class="space-y-2 flex-grow">
+            <a href="{% url 'home' %}" class="flex items-center p-3 rounded-lg {% if request.resolver_match.url_name == 'home' %}bg-blue-700{% else %}hover:bg-blue-800{% endif %}">
+                <i class="fas fa-home mr-3"></i> Beranda
+            </a>
+            
+            <a href="{% url 'arsip' %}" class="flex items-center p-3 rounded-lg {% if 'arsip' in request.resolver_match.url_name %}bg-blue-700{% else %}hover:bg-blue-800{% endif %}">
+                <i class="fas fa-search mr-3"></i> Cari Arsip
+            </a>
+            
+            <a href="{% url 'unggah' %}" class="flex items-center p-3 rounded-lg {% if request.resolver_match.url_name == 'unggah' %}bg-blue-700{% else %}hover:bg-blue-800{% endif %}">
+                <i class="fas fa-upload mr-3"></i> Unggah Dokumen
+            </a>
+            
+            <a href="{% url 'kontak' %}" class="flex items-center p-3 rounded-lg {% if request.resolver_match.url_name == 'kontak' %}bg-blue-700{% else %}hover:bg-blue-800{% endif %}">
+                <i class="fas fa-address-book mr-3"></i> Kontak
+            </a>
+            
+            <a href="{% url 'manajemen' %}" class="flex items-center p-3 rounded-lg {% if request.resolver_match.url_name == 'manajemen' %}bg-blue-700{% else %}hover:bg-blue-800{% endif %}">
+                <i class="fas fa-users-cog mr-3"></i> Manajemen
+            </a>
+        </nav>
+
+        <div class="mt-8">
+            <a href="{% url 'logout' %}" class="flex items-center justify-center p-3 rounded-lg bg-red-600 hover:bg-red-700 transition-colors duration-300">
+                <i class="fas fa-sign-out-alt mr-2"></i> Logout
+            </a>
+        </div>
+    </aside>
+
+    <div id="main-content" class="flex-grow md:ml-64 transition-all duration-300">
+        <header class="bg-white shadow-sm py-4 px-6 flex justify-between items-center z-40">
+            <div class="flex items-center">
+                <button id="sidebar-toggle" class="md:hidden mr-4 text-gray-500 hover:text-gray-800 focus:outline-none">
+                    <i class="fas fa-bars text-xl"></i>
+                </button>
+                <div class="hidden md:block font-semibold text-gray-800">
+                    <p class="text-sm">
+                        {% now "l, j F Y" %}
+                    </p>
+                </div>
+            </div>
+            
+            <div class="flex items-center space-x-4">
+                <div class="text-sm text-gray-700 hidden md:block">
+                    {% if user.is_authenticated %}
+                        {{ user.username }}
+                    {% else %}
+                        Pengguna
+                    {% endif %}
+                </div>
+                <a href="#" class="text-gray-500 hover:text-gray-800">
+                    <i class="fas fa-user-circle text-2xl"></i>
+                </a>
+            </div>
+        </header>
+        
+        <main class="p-6">
+            {% block content %}{% endblock %}
+        </main>
+    </div>
+
+    <script>
+        const sidebar = document.getElementById('sidebar');
+        const mainContent = document.getElementById('main-content');
+        const sidebarToggle = document.getElementById('sidebar-toggle');
+
+        sidebarToggle.addEventListener('click', () => {
+            sidebar.classList.toggle('-translate-x-full');
+        });
+        
+        // Menutup sidebar saat klik di luar area sidebar pada tampilan mobile
+        mainContent.addEventListener('click', (event) => {
+            if (!sidebar.contains(event.target) && !sidebarToggle.contains(event.target)) {
+                if (!sidebar.classList.contains('-translate-x-full')) {
+                    sidebar.classList.add('-translate-x-full');
+                }
+            }
+        });
+    </script>
+</body>
+</html>

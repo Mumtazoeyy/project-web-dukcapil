@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load humanize %}
+
+{% block title %}Beranda - Sistem Pengarsipan Dokumen{% endblock %}
+
+{% block content %}
+    <div class="space-y-8">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="bg-white p-6 rounded-lg shadow-md flex justify-between items-center">
+                <div>
+                    <div class="text-4xl font-bold text-gray-800">{{ total_dokumen|default:"0"|intcomma }}</div>
+                    <div class="text-sm text-gray-500 mt-1">Total Dokumen</div>
+                </div>
+                <i class="fas fa-file-archive text-5xl text-blue-500"></i>
+            </div>
+            
+            <div class="bg-white p-6 rounded-lg shadow-md flex justify-between items-center">
+                <div>
+                    <div class="text-4xl font-bold text-gray-800">{{ total_kategori|default:"0"|intcomma }}</div>
+                    <div class="text-sm text-gray-500 mt-1">Total Kategori</div>
+                </div>
+                <i class="fas fa-folder-open text-5xl text-blue-500"></i>
+            </div>
+            
+            <div class="bg-white p-6 rounded-lg shadow-md flex justify-between items-center">
+                <div>
+                    <div class="text-4xl font-bold text-gray-800">{{ total_pengguna|default:"0"|intcomma }}</div>
+                    <div class="text-sm text-gray-500 mt-1">Pengguna Terdaftar</div>
+                </div>
+                <i class="fas fa-users text-5xl text-blue-500"></i>
+            </div>
+        </div>
+
+        <div class="bg-white p-6 rounded-lg shadow-md">
+            <h2 class="text-xl font-bold text-gray-800 mb-6 text-center">Fitur Unggulan Sistem</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="bg-gray-50 p-6 rounded-lg text-center">
+                    <i class="fas fa-cloud-upload-alt text-4xl text-blue-600 mb-4"></i>
+                    <h5 class="text-lg font-semibold mb-2">Unggah Dokumen</h5>
+                    <p class="text-sm text-gray-600">Unggah file Anda dengan cepat dan mudah. Mendukung berbagai format dokumen.</p>
+                </div>
+                <div class="bg-gray-50 p-6 rounded-lg text-center">
+                    <i class="fas fa-search text-4xl text-blue-600 mb-4"></i>
+                    <h5 class="text-lg font-semibold mb-2">Pencarian Canggih</h5>
+                    <p class="text-sm text-gray-600">Temukan dokumen yang Anda butuhkan dalam hitungan detik dengan pencarian yang akurat.</p>
+                </div>
+                <div class="bg-gray-50 p-6 rounded-lg text-center">
+                    <i class="fas fa-tags text-4xl text-blue-600 mb-4"></i>
+                    <h5 class="text-lg font-semibold mb-2">Kelola Kategori</h5>
+                    <p class="text-sm text-gray-600">Atur dokumen Anda ke dalam kategori yang terstruktur untuk pengelolaan yang lebih baik.</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="text-center py-6">
+            <h3 class="text-xl font-semibold text-gray-800 mb-4">Siap untuk mulai mengelola arsip Anda?</h3>
+            <a href="{% url 'unggah' %}" class="inline-block bg-blue-600 text-white font-bold py-3 px-6 rounded-lg hover:bg-blue-700 transition-colors duration-300">
+                Mulai Unggah Dokumen Sekarang
+            </a>
+        </div>
+    </div>
+{% endblock %}

@@ -1,0 +1,38 @@
+{% extends 'base.html' %} 
+{% load static %}
+
+{% block title %}Manajemen Sistem{% endblock %}
+
+{% block content %}
+<div class="p-6 bg-white rounded-lg shadow-md">
+    <h1 class="text-2xl font-bold text-gray-800 mb-6">Manajemen Sistem</h1>
+    <p class="text-gray-600 mb-6">Kelola pengguna, kategori, dan pengaturan lain untuk sistem pengarsipan ini.</p>
+    
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        
+        <div class="bg-gray-50 p-6 rounded-lg border border-gray-200 hover:shadow-lg transition-shadow duration-300">
+            <div class="flex items-center mb-4">
+                <i class="fas fa-users-cog text-blue-600 text-3xl mr-4"></i>
+                <h2 class="text-xl font-semibold text-gray-700">Manajemen Pengguna</h2>
+            </div>
+            <p class="text-gray-600 mb-4">Tambah, edit, atau hapus pengguna yang memiliki akses ke sistem. Kelola peran dan izin mereka.</p>
+            <a href="{% url 'manajemen_pengguna' %}" class="inline-block bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors duration-300">
+                Kelola Pengguna <i class="fas fa-arrow-right ml-2"></i>
+            </a>
+        </div>
+        
+        <div class="bg-gray-50 p-6 rounded-lg border border-gray-200 hover:shadow-lg transition-shadow duration-300">
+            <div class="flex items-center mb-4">
+                <i class="fas fa-folder-open text-green-600 text-3xl mr-4"></i>
+                <h2 class="text-xl font-semibold text-gray-700">Manajemen Kategori</h2>
+            </div>
+            <p class="text-gray-600 mb-4">Buat, perbarui, atau hapus kategori dokumen untuk mempermudah pengarsipan.</p>
+            <a href="{% url 'manajemen_kategori' %}" class="inline-block bg-green-600 text-white px-4 py-2 rounded-lg hover:bg-green-700 transition-colors duration-300">
+                Kelola Kategori <i class="fas fa-arrow-right ml-2"></i>
+            </a>
+        </div>
+
+    </div>
+    
+</div>
+{% endblock %}

@@ -1,0 +1,72 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load humanize %}
+
+{% block title %}Edit Dokumen - {{ dokumen.nama }}{% endblock %}
+
+{% block content %}
+    <div class="bg-white p-8 rounded-lg shadow-xl border border-gray-200">
+        <div class="mb-8">
+            <h1 class="text-3xl font-bold mb-2 text-gray-800">Edit Dokumen: "{{ dokumen.nama }}"</h1>
+            <p class="text-gray-500">Perbarui detail dokumen ini.</p>
+        </div>
+        
+        <form action="{% url 'dokumen_edit' dokumen.id %}" method="post" enctype="multipart/form-data" class="space-y-6">
+            {% csrf_token %}
+            
+            <div>
+                <label for="namaDokumen" class="block text-gray-700 font-semibold mb-2">Nama Dokumen</label>
+                <input type="text" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 transition-colors" id="namaDokumen" name="namaDokumen" value="{{ dokumen.nama }}" required>
+            </div>
+            
+            <div>
+                <label for="kategori" class="block text-gray-700 font-semibold mb-2">Kategori</label>
+                <select class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 transition-colors" id="kategori" name="kategori">
+                    <option value="">Pilih Kategori</option>
+                    {% for kategori in daftar_kategori %}
+                    <option value="{{ kategori.id }}" {% if dokumen.kategori_id == kategori.id %}selected{% endif %}>
+                        {{ kategori.nama }}
+                    </option>
+                    {% endfor %}
+                </select>
+            </div>
+            
+            <div>
+                <label for="tanggalDiajukan" class="block text-gray-700 font-semibold mb-2">Tanggal Pengajuan Dokumen</label>
+                <input type="date" class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 transition-colors" id="tanggalDiajukan" name="tanggalDiajukan" value="{{ dokumen.tanggal_diajukan|date:'Y-m-d' }}" required>
+            </div>
+            
+            <div>
+                <label for="deskripsi" class="block text-gray-700 font-semibold mb-2">Deskripsi (Opsional)</label>
+                <textarea class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 transition-colors" id="deskripsi" name="deskripsi" rows="4">{{ dokumen.deskripsi }}</textarea>
+            </div>
+            
+            <div>
+                <label for="fileDokumen-input" class="block text-gray-700 font-semibold mb-2">Pilih File Baru (Kosongkan jika tidak ingin diubah)</label>
+                <div class="flex items-center justify-center w-full">
+                    <label for="fileDokumen-input" class="flex flex-col items-center justify-center w-full h-40 border-2 border-gray-300 border-dashed rounded-lg cursor-pointer bg-gray-50 hover:bg-gray-100 transition-colors">
+                        <div class="flex flex-col items-center justify-center pt-5 pb-6">
+                            <i class="fas fa-file-upload text-3xl text-gray-400 mb-2"></i>
+                            <p class="mb-2 text-sm text-gray-500">
+                                <span class="font-semibold">Klik untuk mengganti file</span> atau seret dan lepas
+                            </p>
+                            <p id="file-name" class="text-xs text-gray-500 truncate w-4/5 text-center">
+                                File saat ini: {{ dokumen.file.name|default:"Tidak ada file" }}
+                            </p>
+                        </div>
+                        <input id="fileDokumen-input" type="file" name="fileDokumen" class="hidden" onchange="document.getElementById('file-name').innerText = this.files[0].name" />
+                    </label>
+                </div>
+            </div>
+            
+            <div class="pt-4">
+                <button type="submit" class="bg-blue-600 text-white font-bold py-3 px-6 rounded-lg hover:bg-blue-700 transition-colors duration-300 shadow-md">
+                    <i class="fas fa-save mr-2"></i> Simpan Perubahan
+                </button>
+                <a href="{% url 'dokumen_detail' dokumen.id %}" class="ml-4 font-semibold text-gray-600 hover:text-gray-800 transition-colors">
+                    Batal
+                </a>
+            </div>
+        </form>
+    </div>
+{% endblock %}
